@@ -8,8 +8,6 @@ settings:
     SWIFT_VERSION: "5.9"
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
     TARGETED_DEVICE_FAMILY: "1"
-    INFOPLIST_KEY_CFBundleDisplayName: IOSCord
-    INFOPLIST_KEY_UILaunchScreen_Generation: YES
     GENERATE_INFOPLIST_FILE: YES
 targets:
   IOSCord:
@@ -17,11 +15,13 @@ targets:
     platform: iOS
     sources:
       - path: Sources
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.ioscord.app
-        INFOPLIST_KEY_CFBundleURLTypes:
+    info:
+      properties:
+        CFBundleDisplayName: IOSCord
+        CFBundleURLTypes:
           - CFBundleURLName: dev.ioscord.oauth
             CFBundleURLSchemes:
               - iOSCord
-        INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsArbitraryLoads: NO
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.ioscord.app
