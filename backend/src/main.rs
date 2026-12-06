@@ -1,7 +1,6 @@
 use axum::{
     extract::State,
     http::StatusCode,
-    response::IntoResponse,
     routing::{get, post},
     Json, Router,
 };
@@ -68,7 +67,7 @@ async fn oauth_exchange(
     if payload.code.is_empty() || payload.code_verifier.len() < 43 || payload.code_verifier.len() > 128 {
         return Err((StatusCode::BAD_REQUEST, "Invalid authorization code or PKCE verifier".into()));
     }
-    if !payload.redirect_uri.starts_with("ioscord://oauth/callback") {
+    if payload.redirect_uri != "ioscord://oauth/callback" {
         return Err((StatusCode::BAD_REQUEST, "Redirect URI is not allowed".into()));
     }
 
