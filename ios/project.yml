@@ -21,7 +21,7 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: dev.ioscord.oauth
             CFBundleURLSchemes:
-              - iOSCord
+              - iOScord
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.ioscord.app
