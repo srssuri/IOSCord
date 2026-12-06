@@ -1,6 +1,7 @@
 import AuthenticationServices
 import CryptoKit
 import Foundation
+import Security
 import UIKit
 
 @MainActor
@@ -27,8 +28,8 @@ final class AppSession: NSObject, ObservableObject, ASWebAuthenticationPresentat
         }
 
         do {
-            let verifier = Self.randomURLSafeString()
-            let state = Self.randomURLSafeString()
+            let verifier = try Self.randomURLSafeString()
+            let state = try Self.randomURLSafeString()
             pendingVerifier = verifier
             pendingState = state
 
@@ -118,9 +119,10 @@ final class AppSession: NSObject, ObservableObject, ASWebAuthenticationPresentat
         statusMessage = nil
     }
 
-    private static func randomURLSafeString() -> String {
+    private static func randomURLSafeString() throws -> String {
         var bytes = [UInt8](repeating: 0, count: 32)
-        _ = SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes)
+        let status = SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes)
+        guard status == errSecSuccess else { throw NSError(domain: NSOSStatusErrorDomain, code: Int(status)) }
         return Data(bytes).base64URLEncodedString()
     }
 }
